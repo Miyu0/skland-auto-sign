@@ -27,6 +27,7 @@ on:
 jobs:
   attendance:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -47,7 +48,22 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: Run daily attendance
-        run: pnpm action
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "::group::签到尝试 ${attempt}/3"
+            if pnpm action; then
+              echo "::endgroup::"
+              exit 0
+            fi
+            echo "::endgroup::"
+            if [ "$attempt" -lt 3 ]; then
+              echo "签到失败，20 秒后自动重试..."
+              sleep 20
+            fi
+          done
+          echo "::error::签到连续 3 次失败"
+          exit 1
         env:
           SKLAND_TOKENS: ${{ secrets.SKLAND_TOKENS }}
           SKLAND_NOTIFICATION_URLS: ${{ secrets.SKLAND_NOTIFICATION_URLS }}
