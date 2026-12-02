@@ -2,10 +2,10 @@ name: attendance
 
 on:
   schedule:
-    # 北京时间每天 00:00 主执行、12:00 备用（UTC 16:00 / 04:00）
+    # 北京时间每天 00:05 主执行、12:05 备用（UTC 16:05 / 04:05，避开整点高负载）
     # 两次执行可避免 GitHub 定时任务偶发延迟导致漏签；重复签到会被接口识别为“今天已签到”
-    - cron: '0 16 * * *'
-    - cron: '0 4 * * *'
+    - cron: '5 16 * * *'
+    - cron: '5 4 * * *'
   workflow_dispatch:
   workflow_call:
     secrets:
