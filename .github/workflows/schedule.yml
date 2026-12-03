@@ -2,11 +2,30 @@ name: attendance
 
 on:
   schedule:
-    # 北京时间每天 00:05 主执行、12:05 备用（直接使用 Asia/Shanghai 时区，无需 UTC 换算）
-    # 两次执行可避免 GitHub 定时任务偶发延迟导致漏签；重复签到会被接口识别为“今天已签到”
-    - cron: '5 0 * * *'
+    # 北京时间每天 00:00 起每 2 小时触发一次（00:00、02:00 … 22:00），直接使用时区 Asia/Shanghai；重复签到会被接口识别为“今天已签到”
+    - cron: '0 0 * * *'
       timezone: Asia/Shanghai
-    - cron: '5 12 * * *'
+    - cron: '0 2 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 4 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 6 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 8 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 10 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 12 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 14 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 16 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 18 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 20 * * *'
+      timezone: Asia/Shanghai
+    - cron: '0 22 * * *'
       timezone: Asia/Shanghai
   workflow_dispatch:
   workflow_call:
