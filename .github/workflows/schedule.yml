@@ -2,10 +2,12 @@ name: attendance
 
 on:
   schedule:
-    # 北京时间每天 00:05 主执行、12:05 备用（UTC 16:05 / 04:05，避开整点高负载）
+    # 北京时间每天 00:05 主执行、12:05 备用（直接使用 Asia/Shanghai 时区，无需 UTC 换算）
     # 两次执行可避免 GitHub 定时任务偶发延迟导致漏签；重复签到会被接口识别为“今天已签到”
-    - cron: '5 16 * * *'
-    - cron: '5 4 * * *'
+    - cron: '5 0 * * *'
+      timezone: Asia/Shanghai
+    - cron: '5 12 * * *'
+      timezone: Asia/Shanghai
   workflow_dispatch:
   workflow_call:
     secrets:
