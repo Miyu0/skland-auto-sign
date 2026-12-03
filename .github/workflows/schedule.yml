@@ -2,30 +2,54 @@ name: attendance
 
 on:
   schedule:
-    # 北京时间每天 00:00 起每 2 小时触发一次（00:00、02:00 … 22:00），直接使用时区 Asia/Shanghai；重复签到会被接口识别为“今天已签到”
-    - cron: '0 0 * * *'
+    # 北京时间 00:00-23:00 每小时触发一次；分钟随机错开且避开整点和刻钟，降低 GitHub 调度延迟或丢弃概率
+    - cron: "58 0 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 2 * * *'
+    - cron: "56 1 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 4 * * *'
+    - cron: "53 2 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 6 * * *'
+    - cron: "54 3 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 8 * * *'
+    - cron: "43 4 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 10 * * *'
+    - cron: "44 5 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 12 * * *'
+    - cron: "46 6 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 14 * * *'
+    - cron: "50 7 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 16 * * *'
+    - cron: "43 8 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 18 * * *'
+    - cron: "46 9 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 20 * * *'
+    - cron: "59 10 * * *"
       timezone: Asia/Shanghai
-    - cron: '0 22 * * *'
+    - cron: "53 11 * * *"
+      timezone: Asia/Shanghai
+    - cron: "53 12 * * *"
+      timezone: Asia/Shanghai
+    - cron: "44 13 * * *"
+      timezone: Asia/Shanghai
+    - cron: "42 14 * * *"
+      timezone: Asia/Shanghai
+    - cron: "53 15 * * *"
+      timezone: Asia/Shanghai
+    - cron: "46 16 * * *"
+      timezone: Asia/Shanghai
+    - cron: "44 17 * * *"
+      timezone: Asia/Shanghai
+    - cron: "53 18 * * *"
+      timezone: Asia/Shanghai
+    - cron: "44 19 * * *"
+      timezone: Asia/Shanghai
+    - cron: "42 20 * * *"
+      timezone: Asia/Shanghai
+    - cron: "43 21 * * *"
+      timezone: Asia/Shanghai
+    - cron: "58 22 * * *"
+      timezone: Asia/Shanghai
+    - cron: "57 23 * * *"
       timezone: Asia/Shanghai
   workflow_dispatch:
   workflow_call:
